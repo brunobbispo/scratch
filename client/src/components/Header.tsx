@@ -26,9 +26,9 @@ export default function Header() {
           <nav className="hidden md:flex items-center gap-8">
             {navLinks.map((link) => (
               <Link key={link.href} href={link.href}>
-                <a
+                <span
                   data-testid={`link-nav-${link.label.toLowerCase()}`}
-                  className={`text-sm font-medium transition-colors relative group ${
+                  className={`text-sm font-medium transition-colors relative group cursor-pointer ${
                     location === link.href
                       ? "text-foreground"
                       : "text-muted-foreground hover:text-foreground"
@@ -40,7 +40,7 @@ export default function Header() {
                       location === link.href ? "w-full" : "w-0 group-hover:w-full"
                     }`}
                   />
-                </a>
+                </span>
               </Link>
             ))}
           </nav>
@@ -65,17 +65,17 @@ export default function Header() {
           <nav className="flex flex-col px-6 py-4 gap-2">
             {navLinks.map((link) => (
               <Link key={link.href} href={link.href}>
-                <a
+                <span
                   onClick={() => setMobileMenuOpen(false)}
                   data-testid={`link-mobile-${link.label.toLowerCase()}`}
-                  className={`block py-2 text-sm font-medium ${
+                  className={`block py-2 text-sm font-medium cursor-pointer ${
                     location === link.href
                       ? "text-foreground"
                       : "text-muted-foreground"
                   }`}
                 >
                   {link.label}
-                </a>
+                </span>
               </Link>
             ))}
           </nav>
